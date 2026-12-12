@@ -20,7 +20,7 @@
 모든 명령은 저장소 루트에서 실행합니다. 현재 컴퓨터의 경로입니다. 다른 팀원은 자신의 clone 경로로 바꿉니다.
 
 ```sh
-cd /Users/kimgyutae/orca/koss-room-backend
+cd KOSSPOT_KOSSUP_Project
 ```
 
 Python 3.12가 설치되어 있다면:
@@ -64,7 +64,7 @@ PGSSLMODE=prefer
 ```
 
 ```sh
-cd /Users/kimgyutae/orca/koss-room-backend
+cd KOSSPOT_KOSSUP_Project
 source .venv/bin/activate
 set -a
 source .env
@@ -79,7 +79,7 @@ python manage.py runserver --noreload 127.0.0.1:8000
 ## 테스트
 
 ```sh
-cd /Users/kimgyutae/orca/koss-room-backend
+cd KOSSPOT_KOSSUP_Project
 source .venv/bin/activate
 python manage.py test tests --verbosity 2
 python manage.py makemigrations --check --dry-run

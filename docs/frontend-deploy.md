@@ -42,7 +42,7 @@ templates/koss/auth-style.html
 
 ## 배포 후 확인
 
-1. `https://koss-room-backend.onrender.com/`에서 프론트 화면이 열립니다.
+1. `https://kosspot.onrender.com/`에서 프론트 화면이 열립니다.
 2. 국민대 Google 로그인 후 `/`로 돌아옵니다.
 3. 새로고침해도 로그인이 유지됩니다(`GET /api/accounts/me/` → 200).
 4. 닉네임 설정, 예약 생성·수정·취소·참여가 동작합니다.
