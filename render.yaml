@@ -2,7 +2,7 @@
 # DB는 Neon 무료 PostgreSQL을 DATABASE_URL로 연결합니다. 자세한 절차: docs/deploy.md
 services:
   - type: web
-    name: koss-room-backend
+    name: kosspot
     runtime: python
     plan: free
     region: singapore

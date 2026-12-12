@@ -20,15 +20,17 @@ Render 무료 PostgreSQL은 생성 30일 후 만료되므로 쓰지 않습니다
 
 ## 2. Render에 서버 배포
 
-1. 이 PR이 `main`에 병합된 뒤 진행합니다. `render.yaml`이 배포할 브랜치에 있어야 합니다.
+현재 운영 서버: **https://kosspot.onrender.com** (Render 웹 서비스 `kosspot`, Free, Singapore, `main` 자동 배포). 2026-12-13에 `koss-room-backend.onrender.com`에서 옮겼으며, 이 서비스는 Blueprint 없이 대시보드에서 `render.yaml`과 같은 설정으로 만들었습니다. 새로 만들 때는 아래 절차를 따릅니다.
+
+1. `render.yaml`이 배포할 브랜치에 있어야 합니다.
 2. https://render.com 에 GitHub 계정으로 가입하고, Render GitHub 앱에 이 저장소 접근을 허용합니다.
-3. **New → Blueprint** → `koss-room-backend` 저장소와 `main` 브랜치를 선택합니다.
+3. **New → Blueprint** → `KOSSPOT_KOSSUP_Project` 저장소와 `main` 브랜치를 선택합니다.
 4. Render가 `render.yaml`을 읽고 아래 값을 묻습니다.
    - `DATABASE_URL`: 1단계에서 복사한 Neon 연결 문자열
    - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: Google OAuth 클라이언트 값
    - `DJANGO_SECRET_KEY`는 Render가 자동 생성하고, `DJANGO_DEBUG=0`은 파일에 들어 있습니다.
 5. **Apply**로 배포합니다. 빌드 단계에서 의존성 설치와 `migrate`가 실행됩니다.
-6. 완료되면 서비스 주소가 생깁니다. 보통 `https://koss-room-backend.onrender.com`이며, 이름이 이미 쓰였으면 뒤에 임의 문자가 붙습니다.
+6. 완료되면 서비스 주소가 생깁니다. 서비스 이름이 `kosspot`이면 `https://kosspot.onrender.com`이며, 이름이 이미 쓰였으면 뒤에 임의 문자가 붙습니다.
 
 서비스 주소는 Render가 `RENDER_EXTERNAL_HOSTNAME`으로 넣어 주며, 설정이 이를 `ALLOWED_HOSTS`와 `WS_ALLOWED_ORIGINS`에 자동으로 추가합니다. 직접 도메인을 연결하면 그 도메인을 `DJANGO_ALLOWED_HOSTS`, `WS_ALLOWED_ORIGINS` 환경 변수에 추가합니다.
 
@@ -41,6 +43,8 @@ Google Cloud Console → API 및 서비스 → 사용자 인증 정보 → 사�
 ```
 https://<서비스 주소>/accounts/google/login/callback/
 ```
+
+현재 등록된 콜백: `https://kosspot.onrender.com/accounts/google/login/callback/`
 
 로컬용 `http://127.0.0.1:8000/accounts/google/login/callback/`는 그대로 두어도 됩니다.
 
